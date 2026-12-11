@@ -1,0 +1,1 @@
+Both services passed inference, boundary, pod identity and error counter checks.

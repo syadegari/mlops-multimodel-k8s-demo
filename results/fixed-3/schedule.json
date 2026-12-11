@@ -1,0 +1,20 @@
+[
+  {
+    "name": "warm-up",
+    "seconds": 20,
+    "classifier": 32,
+    "lm": 4
+  },
+  {
+    "name": "low",
+    "seconds": 45,
+    "classifier": 16,
+    "lm": 2
+  },
+  {
+    "name": "high",
+    "seconds": 75,
+    "classifier": 220,
+    "lm": 18
+  }
+]

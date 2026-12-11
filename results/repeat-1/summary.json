@@ -1,0 +1,125 @@
+[
+  {
+    "phase": "warm-up",
+    "service": "classifier",
+    "duration_s": 20,
+    "target_rps": 32,
+    "offered": 640,
+    "sent": 640,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {
+      "TimeoutError": 6
+    },
+    "completions": 640,
+    "successes": 634,
+    "success_rps": 31.7,
+    "p50_ms": 3.56,
+    "p95_ms": 5.23,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 634
+    }
+  },
+  {
+    "phase": "warm-up",
+    "service": "lm",
+    "duration_s": 20,
+    "target_rps": 4,
+    "offered": 80,
+    "sent": 80,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 80,
+    "successes": 80,
+    "success_rps": 4.0,
+    "p50_ms": 67.55,
+    "p95_ms": 128.71,
+    "per_pod": {
+      "lm-deployment-67c95569f4-hdptx": 80
+    }
+  },
+  {
+    "phase": "low",
+    "service": "classifier",
+    "duration_s": 45,
+    "target_rps": 16,
+    "offered": 720,
+    "sent": 720,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 720,
+    "successes": 720,
+    "success_rps": 16.0,
+    "p50_ms": 3.78,
+    "p95_ms": 4.92,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 720
+    }
+  },
+  {
+    "phase": "low",
+    "service": "lm",
+    "duration_s": 45,
+    "target_rps": 2,
+    "offered": 90,
+    "sent": 90,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 90,
+    "successes": 90,
+    "success_rps": 2.0,
+    "p50_ms": 63.64,
+    "p95_ms": 238.13,
+    "per_pod": {
+      "lm-deployment-67c95569f4-hdptx": 90
+    }
+  },
+  {
+    "phase": "high",
+    "service": "classifier",
+    "duration_s": 75,
+    "target_rps": 220,
+    "offered": 16500,
+    "sent": 9473,
+    "drops": 7027,
+    "drop_reasons": {
+      "drop_full": 7027
+    },
+    "errors": {
+      "TimeoutError": 2,
+      "OSError": 4
+    },
+    "completions": 9473,
+    "successes": 9467,
+    "success_rps": 126.227,
+    "p50_ms": 48.98,
+    "p95_ms": 88.1,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 9467
+    }
+  },
+  {
+    "phase": "high",
+    "service": "lm",
+    "duration_s": 75,
+    "target_rps": 18,
+    "offered": 1350,
+    "sent": 442,
+    "drops": 908,
+    "drop_reasons": {
+      "drop_full": 908
+    },
+    "errors": {},
+    "completions": 435,
+    "successes": 435,
+    "success_rps": 5.8,
+    "p50_ms": 1337.91,
+    "p95_ms": 1518.63,
+    "per_pod": {
+      "lm-deployment-67c95569f4-hdptx": 435
+    }
+  }
+]

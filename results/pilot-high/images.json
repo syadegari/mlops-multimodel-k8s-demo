@@ -1,0 +1,10 @@
+[
+  {
+    "image": "classifier-service:measured-v1",
+    "id": "sha256:5006bada1c2406d4de98d6e76ea5d6f51b91aa86a7361c8583502d7ddb8be25a"
+  },
+  {
+    "image": "lm-service:measured-v1",
+    "id": "sha256:764e57a8e4ccae74c30eab224f23d434d537033307630b53420b496cd9301468"
+  }
+]

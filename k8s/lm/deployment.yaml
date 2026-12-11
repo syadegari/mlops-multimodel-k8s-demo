@@ -19,6 +19,10 @@ spec:
           image: lm-service:v1
           imagePullPolicy: IfNotPresent
           env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
             - name: MODEL_NAME
               value: "erwanf/gpt2-mini"
             - name: MAX_TOTAL_TOKENS
@@ -27,6 +31,21 @@ spec:
               value: "0.0"
           ports:
             - containerPort: 8000
+          # The service begins accepting HTTP requests after model initialization.
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
           resources:
             requests:
               cpu: "500m"

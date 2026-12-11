@@ -1,0 +1,168 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mlops-smoke
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: classifier-deployment
+  labels:
+    app: classifier
+  namespace: mlops-smoke
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: classifier
+  template:
+    metadata:
+      labels:
+        app: classifier
+    spec:
+      containers:
+      - name: classifier
+        image: classifier-service:measured-v1
+        imagePullPolicy: Never
+        env:
+        - name: MODEL_PATH
+          value: /models/mnist_rf_v1.joblib
+        - name: ARTIFICIAL_CPU_SEC
+          value: '0.0'
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu: 250m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        volumeMounts:
+        - name: model-volume
+          mountPath: /models
+          readOnly: true
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 24
+      volumes:
+      - name: model-volume
+        hostPath:
+          path: /models
+          type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: classifier-service
+  labels:
+    app: classifier
+  namespace: mlops-smoke
+spec:
+  type: ClusterIP
+  selector:
+    app: classifier
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+    protocol: TCP
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lm-deployment
+  labels:
+    app: lm
+  namespace: mlops-smoke
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lm
+  template:
+    metadata:
+      labels:
+        app: lm
+    spec:
+      containers:
+      - name: lm
+        image: lm-service:matched-v1
+        imagePullPolicy: Never
+        env:
+        - name: MODEL_NAME
+          value: /models/lm
+        - name: MAX_TOTAL_TOKENS
+          value: '256'
+        - name: ARTIFICIAL_CPU_SEC
+          value: '0.0'
+        - name: HF_HUB_OFFLINE
+          value: '1'
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        volumeMounts:
+        - name: model-volume
+          mountPath: /models/lm
+          readOnly: true
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 60
+      volumes:
+      - name: model-volume
+        hostPath:
+          path: /models/lm
+          type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lm-service
+  labels:
+    app: lm
+  namespace: mlops-smoke
+spec:
+  type: ClusterIP
+  selector:
+    app: lm
+  ports:
+  - name: http
+    port: 8000
+    targetPort: 8000
+    protocol: TCP

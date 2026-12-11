@@ -1,0 +1,24 @@
+{
+  "classifier-deployment-65d9bd87cf-bjk7d": {
+    "usage_usec": 35391662,
+    "user_usec": 30147793,
+    "system_usec": 5243868,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 838,
+    "nr_throttled": 528,
+    "throttled_usec": 25381175,
+    "nr_bursts": 0,
+    "burst_usec": 0
+  },
+  "lm-deployment-67c95569f4-hdptx": {
+    "usage_usec": 3874103,
+    "user_usec": 3340952,
+    "system_usec": 533151,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 67,
+    "nr_throttled": 12,
+    "throttled_usec": 8073563,
+    "nr_bursts": 0,
+    "burst_usec": 0
+  }
+}

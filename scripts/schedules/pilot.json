@@ -1,0 +1,26 @@
+[
+  {
+    "name": "pilot-1",
+    "seconds": 20,
+    "classifier": 4,
+    "lm": 0.5
+  },
+  {
+    "name": "pilot-2",
+    "seconds": 20,
+    "classifier": 16,
+    "lm": 1
+  },
+  {
+    "name": "pilot-3",
+    "seconds": 20,
+    "classifier": 32,
+    "lm": 2
+  },
+  {
+    "name": "pilot-4",
+    "seconds": 20,
+    "classifier": 64,
+    "lm": 4
+  }
+]

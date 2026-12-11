@@ -1,0 +1,10 @@
+[
+  {
+    "image": "classifier-service:experiment-v1",
+    "id": "sha256:d63179c97dcface8500be1ba36670efbfd6f3c3c76c3e4f9cf46287a61eccba0"
+  },
+  {
+    "image": "lm-service:experiment-v1",
+    "id": "sha256:a1a3fef27c5354ca37ddc3c9e74fa926bb91a5c272612ac69cbd8be668c8c717"
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "phase": "warm-up",
+    "service": "classifier",
+    "duration_s": 20,
+    "target_rps": 32,
+    "offered": 640,
+    "sent": 640,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 640,
+    "successes": 640,
+    "success_rps": 32.0,
+    "p50_ms": 3.83,
+    "p95_ms": 5.16,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 224,
+      "classifier-deployment-65d9bd87cf-ctrtx": 227,
+      "classifier-deployment-65d9bd87cf-mp5j6": 189
+    }
+  },
+  {
+    "phase": "warm-up",
+    "service": "lm",
+    "duration_s": 20,
+    "target_rps": 4,
+    "offered": 80,
+    "sent": 80,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 80,
+    "successes": 80,
+    "success_rps": 4.0,
+    "p50_ms": 61.32,
+    "p95_ms": 683.01,
+    "per_pod": {
+      "lm-deployment-67c95569f4-6ljpw": 22,
+      "lm-deployment-67c95569f4-hdptx": 34,
+      "lm-deployment-67c95569f4-s5qfr": 24
+    }
+  },
+  {
+    "phase": "low",
+    "service": "classifier",
+    "duration_s": 45,
+    "target_rps": 16,
+    "offered": 720,
+    "sent": 720,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 720,
+    "successes": 720,
+    "success_rps": 16.0,
+    "p50_ms": 3.86,
+    "p95_ms": 5.0,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 257,
+      "classifier-deployment-65d9bd87cf-ctrtx": 228,
+      "classifier-deployment-65d9bd87cf-mp5j6": 235
+    }
+  },
+  {
+    "phase": "low",
+    "service": "lm",
+    "duration_s": 45,
+    "target_rps": 2,
+    "offered": 90,
+    "sent": 90,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 90,
+    "successes": 90,
+    "success_rps": 2.0,
+    "p50_ms": 62.0,
+    "p95_ms": 699.85,
+    "per_pod": {
+      "lm-deployment-67c95569f4-6ljpw": 29,
+      "lm-deployment-67c95569f4-hdptx": 32,
+      "lm-deployment-67c95569f4-s5qfr": 29
+    }
+  },
+  {
+    "phase": "high",
+    "service": "classifier",
+    "duration_s": 75,
+    "target_rps": 220,
+    "offered": 16500,
+    "sent": 16468,
+    "drops": 32,
+    "drop_reasons": {
+      "drop_full": 32
+    },
+    "errors": {},
+    "completions": 16468,
+    "successes": 16468,
+    "success_rps": 219.573,
+    "p50_ms": 3.78,
+    "p95_ms": 5.96,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 5525,
+      "classifier-deployment-65d9bd87cf-ctrtx": 5573,
+      "classifier-deployment-65d9bd87cf-mp5j6": 5370
+    }
+  },
+  {
+    "phase": "high",
+    "service": "lm",
+    "duration_s": 75,
+    "target_rps": 18,
+    "offered": 1350,
+    "sent": 1199,
+    "drops": 151,
+    "drop_reasons": {
+      "drop_full": 151
+    },
+    "errors": {},
+    "completions": 1198,
+    "successes": 1198,
+    "success_rps": 15.973,
+    "p50_ms": 130.78,
+    "p95_ms": 1170.81,
+    "per_pod": {
+      "lm-deployment-67c95569f4-6ljpw": 365,
+      "lm-deployment-67c95569f4-hdptx": 445,
+      "lm-deployment-67c95569f4-s5qfr": 388
+    }
+  }
+]

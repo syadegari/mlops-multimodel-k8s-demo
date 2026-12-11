@@ -19,12 +19,31 @@ spec:
           image: classifier-service:v1
           imagePullPolicy: IfNotPresent
           env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
             - name: MODEL_PATH
               value: /models/mnist_rf_v1.joblib
             - name: ARTIFICIAL_CPU_SEC
-              value: "0.1"
+              value: "0.0"
           ports:
             - containerPort: 8000
+          # The service begins accepting HTTP requests after model initialization.
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 24
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
           resources:
             requests:
               cpu: "250m"
@@ -35,6 +54,7 @@ spec:
           volumeMounts:
             - name: model-volume
               mountPath: /models
+              readOnly: true
       volumes:
         - name: model-volume
           hostPath:

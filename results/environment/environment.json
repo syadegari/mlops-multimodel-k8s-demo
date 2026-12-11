@@ -1,0 +1,78 @@
+{
+  "source_revision": "e9620dd82b722df5c161a53b58c283ff5917785c",
+  "source_state": "local uncommitted changes; see app hashes and image IDs",
+  "kubernetes": "v1.34.0",
+  "minikube": "v1.37.0",
+  "container_runtime": "Docker 28.4.0",
+  "profile": "mlops-baseline",
+  "node_cpu_quota_cores": 8,
+  "node_memory_limit_bytes": 16777216000,
+  "node_reported_allocatable": {
+    "cpu": "32",
+    "ephemeral-storage": "959218776Ki",
+    "hugepages-1Gi": "0",
+    "hugepages-2Mi": "0",
+    "memory": "65711616Ki",
+    "pods": "110"
+  },
+  "checkpoint": "erwanf/gpt2-mini",
+  "checkpoint_revision": "f12cc7ee54aa4d3e6366597f72ff7acb39b0ab3a",
+  "classifier": {
+    "artifact": "mnist_rf_v1.joblib",
+    "n_estimators": 30,
+    "max_depth": 10,
+    "n_features": 784
+  },
+  "weights_sha256": {
+    "mnist_rf_v1.joblib": "302801e10327cd287349f8d0218ce94add8741507507b89f0e239c2316c7eb76",
+    "model.safetensors": "16192f4149f7d6a7c754dbae4d0ec2d06a259b9b11b91445585ecb617f9b2bf0"
+  },
+  "max_inflight_per_service": 8,
+  "socket_timeout_seconds": 8,
+  "metrics_server_args": [
+    "--cert-dir=/tmp",
+    "--secure-port=4443",
+    "--kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname",
+    "--kubelet-use-node-status-port",
+    "--metric-resolution=60s",
+    "--kubelet-insecure-tls"
+  ],
+  "containers": {
+    "classifier": {
+      "image": "classifier-service:measured-v1",
+      "id": "docker://sha256:5006bada1c2406d4de98d6e76ea5d6f51b91aa86a7361c8583502d7ddb8be25a",
+      "app_sha256": "835689071caad6323c28f5acaea4f6ee18c02153d14c938b710a10854468f976",
+      "filesystem_layers": [
+        "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+        "sha256:f3098f2e4408e57b4f0787f1e18511cd06ddecfad252a0f51f478088fe0052df",
+        "sha256:da331f07f3e9fb1214ced70513485eefe47e1d0a647b4af8fa5afb176b40b2a7",
+        "sha256:f108605b29eebcf199a536318658e173a8b1eb01172bdef33740acc5e50ee9ef",
+        "sha256:770e69c001af98dfde75e651bfb5c0464a3a456f11eb920f22924e68a48be102",
+        "sha256:8e9d53800536a56499242634a981a1f82f1e201b4c1a54f8929a21cf320702a2",
+        "sha256:4d58b977bccb6951c9e7388fc2097bae9e9cf08a1bb925de7df09aa3ed578645"
+      ]
+    },
+    "client": {
+      "image": "classifier-service:experiment-v1",
+      "id": "docker://sha256:d63179c97dcface8500be1ba36670efbfd6f3c3c76c3e4f9cf46287a61eccba0"
+    },
+    "lm": {
+      "image": "lm-service:matched-v1",
+      "id": "docker://sha256:c26305f10294d4b25ca6fa5ebba5864a6008ae13ad015cd2d00611514ab128cb",
+      "app_sha256": "6188616bbdb39916134cbf8ae65d0328c5a31c849c2045a8d0a0340050667d65",
+      "filesystem_layers": [
+        "sha256:9eb9a78eeb101ab215acf43ffb2a709d5fca9ca2a22178564c7ee5cc30774c60",
+        "sha256:9a0912b10e7336b5032c96abfaaad92f0fba6c03cbb315ea5f9ff37442520911",
+        "sha256:d0462237f30bd2d793200a450374f0ce4bccc2f1cd6de01898a09379a05abfd6",
+        "sha256:2a31214dba0c3eb0cd6a797ebed8df0da7ceae75ad16c54cf9d6722a22e434f4",
+        "sha256:27a9680dada7645318b60d68b39c940475068c0b9594d112f6afa66f05dce2ce",
+        "sha256:f89cc4dcecb0f2cac14b6ac4915e6b1ad98c391ded4b56c9ca912d591c43543f",
+        "sha256:8e00288e1e66cf58f0cbf1475253afef7818a6ffbbc8e57930ae89d67d746865"
+      ]
+    }
+  },
+  "base_images": {
+    "classifier": "python:3.11.14-slim-bookworm@sha256:65a93d69fa75478d554f4ad27c85c1e69fa184956261b4301ebaf6dbb0a3543d",
+    "lm": "python:3.10.19-slim-bookworm@sha256:23f63358922e79a794f71be8f3723c84e5ccca9638af3f74456dc73d6184499e"
+  }
+}

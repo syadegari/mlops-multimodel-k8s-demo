@@ -1,0 +1,168 @@
+[
+  {
+    "phase": "baseline",
+    "service": "classifier",
+    "duration_s": 60,
+    "target_rps": 4,
+    "offered": 240,
+    "sent": 240,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 240,
+    "successes": 240,
+    "success_rps": 4.0,
+    "p50_ms": 4.06,
+    "p95_ms": 5.24,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 240
+    }
+  },
+  {
+    "phase": "baseline",
+    "service": "lm",
+    "duration_s": 60,
+    "target_rps": 0.1,
+    "offered": 6,
+    "sent": 6,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 6,
+    "successes": 6,
+    "success_rps": 0.1,
+    "p50_ms": 679.89,
+    "p95_ms": 875.82,
+    "per_pod": {
+      "lm-deployment-67c95569f4-hdptx": 6
+    }
+  },
+  {
+    "phase": "classifier-high",
+    "service": "classifier",
+    "duration_s": 150,
+    "target_rps": 220,
+    "offered": 33000,
+    "sent": 27336,
+    "drops": 5664,
+    "drop_reasons": {
+      "drop_full": 5664
+    },
+    "errors": {},
+    "completions": 27336,
+    "successes": 27336,
+    "success_rps": 182.24,
+    "p50_ms": 3.68,
+    "p95_ms": 75.81,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-6nkcd": 6093,
+      "classifier-deployment-65d9bd87cf-9h95t": 6307,
+      "classifier-deployment-65d9bd87cf-bjk7d": 14936
+    }
+  },
+  {
+    "phase": "classifier-high",
+    "service": "lm",
+    "duration_s": 150,
+    "target_rps": 0.1,
+    "offered": 15,
+    "sent": 15,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 15,
+    "successes": 15,
+    "success_rps": 0.1,
+    "p50_ms": 682.91,
+    "p95_ms": 875.94,
+    "per_pod": {
+      "lm-deployment-67c95569f4-hdptx": 15
+    }
+  },
+  {
+    "phase": "lm-high",
+    "service": "classifier",
+    "duration_s": 150,
+    "target_rps": 4,
+    "offered": 600,
+    "sent": 600,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 600,
+    "successes": 600,
+    "success_rps": 4.0,
+    "p50_ms": 5.0,
+    "p95_ms": 6.24,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-6nkcd": 217,
+      "classifier-deployment-65d9bd87cf-9h95t": 189,
+      "classifier-deployment-65d9bd87cf-bjk7d": 194
+    }
+  },
+  {
+    "phase": "lm-high",
+    "service": "lm",
+    "duration_s": 150,
+    "target_rps": 18,
+    "offered": 2700,
+    "sent": 1798,
+    "drops": 902,
+    "drop_reasons": {
+      "drop_full": 902
+    },
+    "errors": {},
+    "completions": 1796,
+    "successes": 1796,
+    "success_rps": 11.973,
+    "p50_ms": 224.16,
+    "p95_ms": 1360.55,
+    "per_pod": {
+      "lm-deployment-67c95569f4-7gpc8": 618,
+      "lm-deployment-67c95569f4-hdptx": 868,
+      "lm-deployment-67c95569f4-wsdrj": 310
+    }
+  },
+  {
+    "phase": "recovery",
+    "service": "classifier",
+    "duration_s": 450,
+    "target_rps": 4,
+    "offered": 1800,
+    "sent": 1800,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 1800,
+    "successes": 1800,
+    "success_rps": 4.0,
+    "p50_ms": 4.28,
+    "p95_ms": 5.33,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-6nkcd": 309,
+      "classifier-deployment-65d9bd87cf-9h95t": 308,
+      "classifier-deployment-65d9bd87cf-bjk7d": 1183
+    }
+  },
+  {
+    "phase": "recovery",
+    "service": "lm",
+    "duration_s": 450,
+    "target_rps": 0.1,
+    "offered": 45,
+    "sent": 45,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 47,
+    "successes": 47,
+    "success_rps": 0.104,
+    "p50_ms": 766.65,
+    "p95_ms": 993.61,
+    "per_pod": {
+      "lm-deployment-67c95569f4-7gpc8": 10,
+      "lm-deployment-67c95569f4-hdptx": 26,
+      "lm-deployment-67c95569f4-wsdrj": 11
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "pilot-high-1",
+    "seconds": 25,
+    "classifier": 120,
+    "lm": 8
+  },
+  {
+    "name": "pilot-high-2",
+    "seconds": 25,
+    "classifier": 220,
+    "lm": 18
+  },
+  {
+    "name": "pilot-high-3",
+    "seconds": 25,
+    "classifier": 350,
+    "lm": 30
+  }
+]

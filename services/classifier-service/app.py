@@ -11,6 +11,7 @@ FastAPI app for the MNIST RandomForest classifier.
 
 import json
 import os
+import socket
 import time
 from pathlib import Path
 from typing import List
@@ -21,11 +22,12 @@ from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel
 
 
+POD_NAME = os.getenv("POD_NAME") or socket.gethostname()
 ARTIFICIAL_CPU_SEC = float(os.getenv("ARTIFICIAL_CPU_SEC", "0.0"))
 
 def simulate_cpu_load(seconds: float) -> None:
     """
-    Keep cpu busy for approximately `seconds` wall-clock time.
+    Consume approximately `seconds` of CPU time on the current thread.
 
     This is purely for demo purposes to make HPA behaviour visible on small hardware.
     """
@@ -33,13 +35,13 @@ def simulate_cpu_load(seconds: float) -> None:
         return
 
     check_counter = 1
-    end_time = time.perf_counter() + seconds
+    end_time = time.thread_time() + seconds
     x = 0.0
 
     while True:
         check_counter += 1
         if check_counter % 100 == 0:
-            if time.perf_counter() > end_time:
+            if time.thread_time() > end_time:
                 return
         x += 1
         x *= 1.000000001
@@ -83,13 +85,11 @@ async def logging_and_metrics_middleware(request: Request, call_next):
     status_code = 500
     try:
         response = await call_next(request)
+        response.headers["X-Pod-Name"] = POD_NAME
         status_code = response.status_code
-    except Exception:
-        TOTAL_ERRORS += 1
-        # let fastapi handle traceback/error response
-        raise
     finally:
         latency_ms = (time.perf_counter() - start) * 1000.0
+        TOTAL_ERRORS += int(status_code >= 400)
         TOTAL_REQUESTS += 1
         TOTAL_LATENCY_MS += latency_ms
 
@@ -155,14 +155,15 @@ def predict(payload: PredictRequest):
     """
     Predict MNIST digit from a flattened feature vector.
 
-    Only check the length is nonzero and let the model complain otherwise.
-
-    TODO: Add better checks 
+    Inputs use the same [0, 1] pixel scaling as training.
     """
-    features = np.array(payload.features, dtype=np.float32)
+    if len(payload.features) != MODEL.n_features_in_:
+        raise HTTPException(status_code=422, detail=f"expected {MODEL.n_features_in_} features")
+    with np.errstate(over="ignore"):
+        features = np.array(payload.features, dtype=np.float32)
 
-    if features.ndim != 1:
-        raise HTTPException(status_code=400, detail="features must be a 1D list of floats")
+    if not np.isfinite(features).all():
+        raise HTTPException(status_code=422, detail="features must be finite float32 values")
 
     X = features.reshape(1, -1)  # (1, n_features)
 
@@ -172,7 +173,7 @@ def predict(payload: PredictRequest):
     try:
         # RandomForestClassifier supports predict_proba
         probas = MODEL.predict_proba(X)[0]
-        label = int(np.argmax(probas))
+        label = int(MODEL.classes_[np.argmax(probas)])
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Inference error: {exc}") from exc
 

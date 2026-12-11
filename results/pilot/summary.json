@@ -1,0 +1,154 @@
+[
+  {
+    "phase": "pilot-1",
+    "service": "classifier",
+    "duration_s": 20,
+    "target_rps": 4,
+    "offered": 80,
+    "sent": 80,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 80,
+    "successes": 80,
+    "success_rps": 4.0,
+    "p50_ms": 3.5,
+    "p95_ms": 4.48,
+    "per_pod": {
+      "classifier-deployment-6d9dcf6f84-nnkfr": 80
+    }
+  },
+  {
+    "phase": "pilot-1",
+    "service": "lm",
+    "duration_s": 20,
+    "target_rps": 0.5,
+    "offered": 10,
+    "sent": 10,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 10,
+    "successes": 10,
+    "success_rps": 0.5,
+    "p50_ms": 802.62,
+    "p95_ms": 1003.08,
+    "per_pod": {
+      "lm-deployment-6d44dbd87-bs5cn": 10
+    }
+  },
+  {
+    "phase": "pilot-2",
+    "service": "classifier",
+    "duration_s": 20,
+    "target_rps": 16,
+    "offered": 320,
+    "sent": 320,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 320,
+    "successes": 320,
+    "success_rps": 16.0,
+    "p50_ms": 3.35,
+    "p95_ms": 4.25,
+    "per_pod": {
+      "classifier-deployment-6d9dcf6f84-nnkfr": 320
+    }
+  },
+  {
+    "phase": "pilot-2",
+    "service": "lm",
+    "duration_s": 20,
+    "target_rps": 1,
+    "offered": 20,
+    "sent": 20,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 20,
+    "successes": 20,
+    "success_rps": 1.0,
+    "p50_ms": 104.92,
+    "p95_ms": 906.82,
+    "per_pod": {
+      "lm-deployment-6d44dbd87-bs5cn": 20
+    }
+  },
+  {
+    "phase": "pilot-3",
+    "service": "classifier",
+    "duration_s": 20,
+    "target_rps": 32,
+    "offered": 640,
+    "sent": 640,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 640,
+    "successes": 640,
+    "success_rps": 32.0,
+    "p50_ms": 3.43,
+    "p95_ms": 4.66,
+    "per_pod": {
+      "classifier-deployment-6d9dcf6f84-nnkfr": 640
+    }
+  },
+  {
+    "phase": "pilot-3",
+    "service": "lm",
+    "duration_s": 20,
+    "target_rps": 2,
+    "offered": 40,
+    "sent": 40,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 40,
+    "successes": 40,
+    "success_rps": 2.0,
+    "p50_ms": 61.0,
+    "p95_ms": 216.29,
+    "per_pod": {
+      "lm-deployment-6d44dbd87-bs5cn": 40
+    }
+  },
+  {
+    "phase": "pilot-4",
+    "service": "classifier",
+    "duration_s": 20,
+    "target_rps": 64,
+    "offered": 1280,
+    "sent": 1280,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 1280,
+    "successes": 1280,
+    "success_rps": 64.0,
+    "p50_ms": 3.23,
+    "p95_ms": 4.44,
+    "per_pod": {
+      "classifier-deployment-6d9dcf6f84-nnkfr": 1280
+    }
+  },
+  {
+    "phase": "pilot-4",
+    "service": "lm",
+    "duration_s": 20,
+    "target_rps": 4,
+    "offered": 80,
+    "sent": 80,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 80,
+    "successes": 80,
+    "success_rps": 4.0,
+    "p50_ms": 59.24,
+    "p95_ms": 106.38,
+    "per_pod": {
+      "lm-deployment-6d44dbd87-bs5cn": 80
+    }
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "phase": "pilot-high-1",
+    "service": "classifier",
+    "duration_s": 25,
+    "target_rps": 120,
+    "offered": 3000,
+    "sent": 2994,
+    "drops": 6,
+    "drop_reasons": {
+      "drop_full": 6
+    },
+    "errors": {},
+    "completions": 2994,
+    "successes": 2994,
+    "success_rps": 119.76,
+    "p50_ms": 3.19,
+    "p95_ms": 4.99,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 2994
+    }
+  },
+  {
+    "phase": "pilot-high-1",
+    "service": "lm",
+    "duration_s": 25,
+    "target_rps": 8,
+    "offered": 200,
+    "sent": 200,
+    "drops": 0,
+    "drop_reasons": {},
+    "errors": {},
+    "completions": 200,
+    "successes": 200,
+    "success_rps": 8.0,
+    "p50_ms": 59.71,
+    "p95_ms": 76.79,
+    "per_pod": {
+      "lm-deployment-6964d6fdf4-j5l8k": 200
+    }
+  },
+  {
+    "phase": "pilot-high-2",
+    "service": "classifier",
+    "duration_s": 25,
+    "target_rps": 220,
+    "offered": 5500,
+    "sent": 3406,
+    "drops": 2094,
+    "drop_reasons": {
+      "drop_full": 2094
+    },
+    "errors": {},
+    "completions": 3399,
+    "successes": 3399,
+    "success_rps": 135.96,
+    "p50_ms": 47.11,
+    "p95_ms": 85.34,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 3399
+    }
+  },
+  {
+    "phase": "pilot-high-2",
+    "service": "lm",
+    "duration_s": 25,
+    "target_rps": 18,
+    "offered": 450,
+    "sent": 157,
+    "drops": 293,
+    "drop_reasons": {
+      "drop_full": 293
+    },
+    "errors": {},
+    "completions": 150,
+    "successes": 150,
+    "success_rps": 6.0,
+    "p50_ms": 1259.94,
+    "p95_ms": 1481.79,
+    "per_pod": {
+      "lm-deployment-6964d6fdf4-j5l8k": 150
+    }
+  },
+  {
+    "phase": "pilot-high-3",
+    "service": "classifier",
+    "duration_s": 25,
+    "target_rps": 350,
+    "offered": 8750,
+    "sent": 3602,
+    "drops": 5148,
+    "drop_reasons": {
+      "drop_full": 5148
+    },
+    "errors": {},
+    "completions": 3606,
+    "successes": 3606,
+    "success_rps": 144.24,
+    "p50_ms": 52.65,
+    "p95_ms": 84.99,
+    "per_pod": {
+      "classifier-deployment-65d9bd87cf-bjk7d": 3606
+    }
+  },
+  {
+    "phase": "pilot-high-3",
+    "service": "lm",
+    "duration_s": 25,
+    "target_rps": 30,
+    "offered": 750,
+    "sent": 148,
+    "drops": 602,
+    "drop_reasons": {
+      "drop_full": 602
+    },
+    "errors": {},
+    "completions": 147,
+    "successes": 147,
+    "success_rps": 5.88,
+    "p50_ms": 1299.27,
+    "p95_ms": 1494.48,
+    "per_pod": {
+      "lm-deployment-6964d6fdf4-j5l8k": 147
+    }
+  }
+]

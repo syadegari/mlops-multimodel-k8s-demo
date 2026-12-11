@@ -10,21 +10,26 @@ Endpoints:
 
 import json
 import os
+import socket
 import time
-from typing import List
 
 import torch
 from fastapi import FastAPI, HTTPException, Request
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+POD_NAME = os.getenv("POD_NAME") or socket.gethostname()
 ARTIFICIAL_CPU_SEC = float(os.getenv("ARTIFICIAL_CPU_SEC", "0.0"))
-MODEL_NAME = os.getenv("MODEL_NAME", "erwanf/gpt2-mini")
+DEFAULT_MODEL = "erwanf/gpt2-mini"
+MODEL_NAME = os.getenv("MODEL_NAME", DEFAULT_MODEL)
+MODEL_REVISION = os.getenv("MODEL_REVISION")
+if MODEL_REVISION is None and MODEL_NAME == DEFAULT_MODEL:
+    MODEL_REVISION = "f12cc7ee54aa4d3e6366597f72ff7acb39b0ab3a"
 MAX_TOTAL_TOKENS = int(os.getenv("MAX_TOTAL_TOKENS", "256"))
 
 def simulate_cpu_load(seconds: float) -> None:
     """
-    Keep cpu busy for approximately `seconds` wall-clock time.
+    Consume approximately `seconds` of CPU time on the current thread.
 
     This is purely for demo purposes to make HPA behaviour visible on small hardware.
     """
@@ -32,21 +37,21 @@ def simulate_cpu_load(seconds: float) -> None:
         return
 
     check_counter = 1
-    end_time = time.perf_counter() + seconds
+    end_time = time.thread_time() + seconds
     x = 0.0
 
     while True:
         check_counter += 1
         if check_counter % 100 == 0:
-            if time.perf_counter() > end_time:
+            if time.thread_time() > end_time:
                 return
         x += 1
         x *= 1.000000001
         
 
 print(f"[lm-service] Loading model {MODEL_NAME} ...")
-tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, revision=MODEL_REVISION)
+model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, revision=MODEL_REVISION)
 model.eval()
 
 # make sure we have a pad token
@@ -71,12 +76,11 @@ async def logging_and_metrics_middleware(request: Request, call_next):
     status_code = 500
     try:
         response = await call_next(request)
+        response.headers["X-Pod-Name"] = POD_NAME
         status_code = response.status_code
-    except Exception:
-        TOTAL_ERRORS += 1
-        raise
     finally:
         latency_ms = (time.perf_counter() - start) * 1000.0
+        TOTAL_ERRORS += int(status_code >= 400)
         TOTAL_REQUESTS += 1
         TOTAL_LATENCY_MS += latency_ms
 
@@ -95,7 +99,7 @@ async def logging_and_metrics_middleware(request: Request, call_next):
 # Schemas
 class GenerateRequest(BaseModel):
     prompt: str
-    max_new_tokens: int = 40
+    max_new_tokens: int = Field(default=40, gt=0)
 
 
 class GenerateResponse(BaseModel):
@@ -153,11 +157,11 @@ def generate(req: GenerateRequest):
     attention_mask = enc["attention_mask"]
 
     input_len = input_ids.shape[-1]
+    if input_len >= MAX_TOTAL_TOKENS:
+        raise HTTPException(status_code=422, detail="prompt must leave room for generation")
 
     # Respect max_new_tokens and total token budget
-    max_new = min(req.max_new_tokens, MAX_TOTAL_TOKENS)
-    if input_len + max_new > MAX_TOTAL_TOKENS:
-        max_new = max(MAX_TOTAL_TOKENS - input_len, 1)
+    max_new = min(req.max_new_tokens, MAX_TOTAL_TOKENS - input_len)
 
     with torch.no_grad():
         output_ids = model.generate(

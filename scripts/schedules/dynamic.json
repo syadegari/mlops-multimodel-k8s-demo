@@ -1,0 +1,26 @@
+[
+  {
+    "name": "baseline",
+    "seconds": 60,
+    "classifier": 4,
+    "lm": 0.1
+  },
+  {
+    "name": "classifier-high",
+    "seconds": 150,
+    "classifier": 220,
+    "lm": 0.1
+  },
+  {
+    "name": "lm-high",
+    "seconds": 150,
+    "classifier": 4,
+    "lm": 18
+  },
+  {
+    "name": "recovery",
+    "seconds": 450,
+    "classifier": 4,
+    "lm": 0.1
+  }
+]
