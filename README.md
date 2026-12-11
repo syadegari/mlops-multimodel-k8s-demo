@@ -75,3 +75,5 @@ The client schedules independent arrivals for the two services, caps concurrent 
 ## Scope
 
 All workloads run on one CPU-only node with cached model files. The classifier uses 30 trees and the LM generates up to four new tokens per benchmark request. The client shares the node with both services. Startup times, demand levels and CPU utilization depend on these choices.
+
+- [ ] Roll out classifier model v2 (modified, incorrect predictions), then roll back to v1 and verify that it serves predictions again.
