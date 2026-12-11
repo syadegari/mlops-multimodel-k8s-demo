@@ -1,0 +1,29 @@
+// Render from the repository root:
+// dot -Tsvg docs/architecture.dot -o docs/architecture.svg
+digraph Inference {
+    graph [bgcolor="white", pad=0.16, nodesep=0.34, ranksep=0.46];
+    node [shape=box, style="rounded,filled", fillcolor="white", color="#435662",
+          fontname="Helvetica", fontsize=12, margin="0.15,0.10"];
+    edge [color="#435662", fontname="Helvetica", fontsize=10, arrowsize=0.72];
+
+    client [label="In-cluster benchmark client"];
+    classifier_service [label="classifier-service\nClusterIP", group="classifier"];
+    lm_service [label="lm-service\nClusterIP", group="lm"];
+    classifier [label="RandomForest pods", group="classifier", fillcolor="#e8f1f5"];
+    lm [label="GPT-2 Mini pods", group="lm", fillcolor="#e8f1f5"];
+    classifier_hpa [label="Classifier CPU HPA"];
+    lm_hpa [label="LM CPU HPA"];
+    artifacts [label="Versioned model artifacts", shape=cylinder];
+
+    { rank=same; classifier_hpa -> classifier_service -> lm_service -> lm_hpa [style=invis]; }
+    { rank=same; classifier; lm; }
+
+    client -> classifier_service [label="POST /predict"];
+    client -> lm_service [label="POST /generate"];
+    classifier_service -> classifier;
+    lm_service -> lm;
+    classifier_hpa -> classifier [label="scales", style=dashed];
+    lm_hpa -> lm [label="scales", style=dashed];
+    classifier -> artifacts [dir=back];
+    lm -> artifacts [dir=back];
+}

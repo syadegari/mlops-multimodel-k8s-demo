@@ -35,18 +35,8 @@ Shading marks each service's high-demand phase. The P95 trace is omitted in ten-
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Client["In-cluster rate-controlled client"]
-    Client -->|POST /predict| ClassifierSvc["classifier-service"]
-    Client -->|POST /generate| LMSvc["lm-service"]
-    ClassifierSvc --> Classifier["Ready RandomForest pods"]
-    LMSvc --> LM["Ready GPT-2 Mini pods"]
-    CHPA["Classifier CPU HPA"] -.->|sets replica count| Classifier
-    LHPA["LM CPU HPA"] -.->|sets replica count| LM
-    Artifacts["Versioned model artifacts"] --> Classifier
-    Artifacts --> LM
-```
+![In-cluster client calling the classifier and language model through separate ClusterIP Services, each with its own autoscaler](docs/architecture.svg)
+
 
 | Service | Input and output | CPU request / limit per pod | Memory request / limit per pod | HPA range |
 |---|---|---|---|---|
